@@ -1,6 +1,6 @@
 {
   "name": "poliobfusklot",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Инструмент для обфускации CSS-классов в проектах.",
   "repository": {
     "type": "git",
@@ -21,8 +21,9 @@
     "@babel/generator": "^7.29.8",
     "@babel/parser": "^7.29.8",
     "@babel/traverse": "^7.29.8",
-    "cheerio": "^1.2.0",
-    "css-what": "^6.1.0",
+    "css-what": "^8.1.0",
+    "glob": "^14.0.6",
+    "parse5": "^8.1.1",
     "postcss": "^8.5.28",
     "prettier": "^3.9.6"
   },
@@ -34,7 +35,10 @@
   "overrides": {
     "serialize-javascript": "7.1.4",
     "mocha": {
-      "glob": "14.0.2"
+      "glob": "$glob"
     }
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
   }
 }

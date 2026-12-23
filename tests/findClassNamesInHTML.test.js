@@ -50,4 +50,19 @@ describe('findClassNamesInHTML function', () => {
         expect(result).to.deep.equal(['repeat-class']);
     });
 
+    it('Сохраняет порядок классов из HTML, CSS и JS внутри template', () => {
+        const source = `
+            <template class="outer">
+                <div class="inner"></div>
+                <script>document.querySelector('.from-script');</script>
+                <style>.from-style { color: red }</style>
+            </template>
+            <div class="after"></div>
+            <noscript><div class="not-parsed"></div></noscript>
+        `;
+        expect(findClassNamesInHTML(source)).to.deep.equal([
+            'outer', 'inner', 'after', 'from-style', 'from-script',
+        ]);
+    });
+
 });
